@@ -1,0 +1,186 @@
+/*
+ * Motion that CSS does best: presses, icons acting out what they do,
+ * a page's sections rising in, rows that arrive with a tint. Reduced motion turns every one of them off.
+ */
+
+/* Row dividers glide with the rows when Select mode moves the content. */
+@property --hairline-inset {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 56px;
+}
+
+/* ── Press (everything tappable presses in and springs back) ─────────────────────────────────────── */
+/* Scaled to size: a tile or chip 0.97 (like a button), a card 0.98, a full-width row a touch less. */
+@utility press {
+  transition-property: scale, background-color, color, opacity, box-shadow;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  &:active {
+    scale: 0.97;
+    transition-duration: 80ms;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:active {
+      scale: none;
+    }
+  }
+}
+@utility press-card {
+  transition-property: scale, background-color, color, opacity, box-shadow;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  &:active {
+    scale: 0.98;
+    transition-duration: 80ms;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:active {
+      scale: none;
+    }
+  }
+}
+@utility press-row {
+  transition-property: scale, background-color, color, opacity;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  &:active {
+    scale: 0.992;
+    transition-duration: 80ms;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:active {
+      scale: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .select-glide {
+    transition: --hairline-inset 220ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  /* ── Rows that arrive on their own: a tint that fades over 2 s ─────────────────────────────────── */
+  .motion-arrival {
+    position: relative;
+  }
+  .motion-arrival::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--primary) 12%, transparent);
+    pointer-events: none;
+    animation: motion-arrival 2s cubic-bezier(0.2, 0, 0, 1) forwards;
+  }
+
+  /* ── A heatmap fills in column by column, once (charts draw in) ───────────────────────── */
+  [data-heat="wait"] [data-cell] {
+    opacity: 0;
+  }
+  [data-heat="in"] [data-cell] {
+    animation: heat-in 320ms cubic-bezier(0.2, 0, 0, 1) backwards;
+    animation-delay: calc(var(--col, 0) * 14ms + var(--row, 0) * 18ms);
+  }
+
+  /* ── Icons act out what they do, once per hover or press ────────────────────────────────────────── */
+  /* Buttons and menu items only (rows use the same icons for their numbers); never an icon that already moves on its
+     own (a spinner, the sidebar's hover poses). Touch screens act on the press. */
+  @media (hover: hover) {
+    :is(button, [role="button"], [role="menuitem"], [data-slot="button"]):not([role="checkbox"], [role="switch"], [role="tab"], [role="radio"], [role="option"], :disabled):hover
+      svg:is(.lucide-refresh-cw, .lucide-rotate-cw, .lucide-trash, .lucide-send, .lucide-send-horizontal, .lucide-plus, .lucide-copy, .lucide-share, .lucide-download, .lucide-bell, .lucide-search):not([class*="hover:"], [class*="animate-"]) {
+      animation: var(--icon-act);
+    }
+  }
+  :is(button, [role="button"], [role="menuitem"], [data-slot="button"]):not([role="checkbox"], [role="switch"], [role="tab"], [role="radio"], [role="option"], :disabled):active
+    svg:is(.lucide-refresh-cw, .lucide-rotate-cw, .lucide-trash, .lucide-send, .lucide-send-horizontal, .lucide-plus, .lucide-copy, .lucide-share, .lucide-download, .lucide-bell, .lucide-search):not([class*="hover:"], [class*="animate-"]) {
+    animation: var(--icon-act);
+  }
+}
+
+/* What each icon does (lucide's class names). */
+svg:is(.lucide-refresh-cw, .lucide-rotate-cw, .lucide-trash, .lucide-send, .lucide-send-horizontal, .lucide-plus, .lucide-copy, .lucide-share, .lucide-download, .lucide-bell, .lucide-search) {
+  &:is(.lucide-refresh-cw, .lucide-rotate-cw) {
+    --icon-act: icon-spin 550ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  &.lucide-trash {
+    --icon-act: icon-tilt 380ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  &:is(.lucide-send, .lucide-send-horizontal) {
+    --icon-act: icon-nudge 320ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  &.lucide-plus {
+    --icon-act: icon-turn 300ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  &:is(.lucide-copy, .lucide-share, .lucide-download) {
+    --icon-act: icon-pop 300ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  &.lucide-bell {
+    --icon-act: icon-ring 600ms ease-out;
+    transform-origin: 50% 8%;
+  }
+  &.lucide-search {
+    --icon-act: icon-search 360ms cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+
+@keyframes heat-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+@keyframes motion-arrival {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes icon-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes icon-tilt {
+  30% {
+    rotate: -14deg;
+  }
+  65% {
+    rotate: 8deg;
+  }
+}
+@keyframes icon-nudge {
+  45% {
+    translate: 3px -1px;
+  }
+}
+@keyframes icon-turn {
+  to {
+    rotate: 90deg;
+  }
+}
+@keyframes icon-pop {
+  45% {
+    scale: 1.2;
+  }
+}
+@keyframes icon-ring {
+  15% {
+    rotate: 14deg;
+  }
+  35% {
+    rotate: -12deg;
+  }
+  55% {
+    rotate: 8deg;
+  }
+  75% {
+    rotate: -4deg;
+  }
+}
+@keyframes icon-search {
+  50% {
+    rotate: -14deg;
+  }
+}

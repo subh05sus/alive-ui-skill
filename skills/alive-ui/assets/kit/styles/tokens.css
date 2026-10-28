@@ -1,0 +1,444 @@
+/*
+ * Alive UI tokens. Import in this order from the app's global stylesheet:
+ *
+ *   @import "tailwindcss";
+ *   @import "tw-animate-css";
+ *   @import "shadcn/tailwind.css";
+ *   @import "<apple-glass kit>/apple-tokens.css";
+ *   @import "<apple-glass kit>/liquid-glass.css";
+ *   @import "./focus-ring.css";
+ *   @import "./page-transitions.css";
+ *   @import "./motion.css";
+ *   ...then this file's contents.
+ *
+ * Apple's palette and type from the apple-glass kit, crisp product surfaces on top. Components use the semantic tokens
+ * below (bg-background, text-muted-foreground, ...), never raw colours, so light, dark, desktop graphite and Increase
+ * Contrast all work. Everything marked ACCENT comes from the project's brand.
+ */
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-heading: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-border: var(--border);
+  --color-hairline: var(--hairline);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-elevated: var(--elevated);
+  --color-fill: var(--fill);
+  --color-fill-strong: var(--fill-strong);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  /* The accent as text (text-primary-text): legible on every background, which a fill colour often isn't. */
+  --color-primary-text: var(--primary-text);
+
+  /* Shapes (type-layout.md): rows 8-10, menus 12, cards 16, sheets 28. */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 28px;
+
+  /*
+   * Text styles. Phones get iOS's sizes; from 1024 px the desktop switches to
+   * the "comfortable" macOS hierarchy (15 px body). Both scale with the
+   * Text size setting (--text-scale, set before first paint).
+   */
+  --text-large-title: calc(var(--ts-large-title) * var(--text-scale));
+  --text-large-title--line-height: var(--lh-large-title);
+  --text-large-title--letter-spacing: -0.02em;
+  --text-title-1: calc(var(--ts-title-1) * var(--text-scale));
+  --text-title-1--line-height: var(--lh-title-1);
+  --text-title-1--letter-spacing: -0.015em;
+  --text-title-2: calc(var(--ts-title-2) * var(--text-scale));
+  --text-title-2--line-height: var(--lh-title-2);
+  --text-title-2--letter-spacing: -0.01em;
+  --text-title-3: calc(var(--ts-title-3) * var(--text-scale));
+  --text-title-3--line-height: var(--lh-title-3);
+  --text-headline: calc(var(--ts-body) * var(--text-scale));
+  --text-headline--line-height: var(--lh-body);
+  --text-body: calc(var(--ts-body) * var(--text-scale));
+  --text-body--line-height: var(--lh-body);
+  --text-callout: calc(var(--ts-callout) * var(--text-scale));
+  --text-callout--line-height: var(--lh-callout);
+  --text-subhead: calc(var(--ts-subhead) * var(--text-scale));
+  --text-subhead--line-height: var(--lh-subhead);
+  --text-footnote: calc(var(--ts-footnote) * var(--text-scale));
+  --text-footnote--line-height: var(--lh-footnote);
+  --text-caption-1: calc(var(--ts-caption-1) * var(--text-scale));
+  --text-caption-1--line-height: var(--lh-caption-1);
+  --text-caption-2: calc(var(--ts-caption-2) * var(--text-scale));
+  --text-caption-2--line-height: var(--lh-caption-2);
+
+  /* Motion: the kit's decelerating curve for CSS transitions. */
+  --ease-out-apple: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+:root {
+  color-scheme: light;
+  --text-scale: 1;
+
+  /* iOS text styles (px). */
+  --ts-large-title: 34px;
+  --lh-large-title: 41px;
+  --ts-title-1: 28px;
+  --lh-title-1: 34px;
+  --ts-title-2: 22px;
+  --lh-title-2: 28px;
+  --ts-title-3: 20px;
+  --lh-title-3: 25px;
+  --ts-body: 17px;
+  --lh-body: 22px;
+  --ts-callout: 16px;
+  --lh-callout: 21px;
+  --ts-subhead: 15px;
+  --lh-subhead: 20px;
+  --ts-footnote: 13px;
+  --lh-footnote: 18px;
+  --ts-caption-1: 12px;
+  --lh-caption-1: 16px;
+  --ts-caption-2: 11px;
+  --lh-caption-2: 13px;
+
+  /* Light: Apple's grouped background with white content, Dub-crisp hairlines. */
+  --background: #f5f5f7;
+  --foreground: var(--apple-label);
+  --card: #ffffff;
+  --card-foreground: var(--apple-label);
+  --popover: #ffffff;
+  --popover-foreground: var(--apple-label);
+  --elevated: #ffffff;
+  /* ACCENT (the brand's): the one primary action and selection. White text on it must reach 4.5:1. */
+  --primary: rgb(0 113 227);
+  --primary-foreground: #ffffff;
+  /* ACCENT as text: 4.5:1 or more on the page and on cards. */
+  --primary-text: rgb(0 102 204);
+  --secondary: var(--apple-fill-3);
+  --secondary-foreground: var(--apple-label);
+  --muted: var(--apple-fill-4);
+  /* Apple's secondary label (60%) is about 3.2:1 here; 80% keeps the look and reads at 5.3:1 or more. */
+  --muted-foreground: rgb(60 60 67 / 0.8);
+  --subtle-foreground: var(--apple-label-3);
+  --accent: var(--apple-fill-3);
+  --accent-foreground: var(--apple-label);
+  --fill: var(--apple-fill-3);
+  --fill-strong: var(--apple-fill);
+  /* Deeper than Apple's red and green, so both read as text on white and on their own tint (4.5:1 and up). */
+  --destructive: rgb(215 0 21);
+  --success: rgb(28 116 49);
+  --warning: rgb(201 52 0);
+  --info: var(--apple-blue);
+  --border: rgb(0 0 0 / 0.08);
+  --hairline: var(--apple-separator);
+  --input: rgb(0 0 0 / 0.12);
+  --ring: rgb(0 113 227 / 0.55); /* ACCENT */
+  --chart-1: var(--primary); /* ACCENT */
+  --chart-2: var(--apple-blue);
+  --chart-3: var(--apple-green);
+  --chart-4: var(--apple-orange);
+  --chart-5: var(--apple-purple);
+  --sidebar: #ededf0;
+  --sidebar-foreground: var(--apple-label);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgb(0 0 0 / 0.06);
+  --sidebar-accent-foreground: var(--apple-label);
+  --sidebar-border: rgb(0 0 0 / 0.08);
+  --sidebar-ring: var(--ring);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 1px 1px rgb(0 0 0 / 0.02);
+  --shadow-pop: 0 12px 32px -8px rgb(0 0 0 / 0.18), 0 2px 6px rgb(0 0 0 / 0.06);
+
+  /* Charts (dataviz): magnitude ramp at the accent's hue, low → high, checked with validate_palette.js --ordinal
+     against the card surface (one hue, monotone lightness, visible steps, the low end clears the surface at 2:1).
+     Zero takes the neutral fill, never a ramp step. ACCENT: these are an example in blue; regenerate them in the
+     brand's hue and validate before shipping. */
+  --heat-1: #9cc7ff;
+  --heat-2: #5aa2ff;
+  --heat-3: #1f7ae6;
+  --heat-4: #0a59b8;
+  --heat-5: #063d80;
+  --chart-grid: rgb(0 0 0 / 0.08);
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Charts: the dark ramp is its own steps (low = near the surface, high = bright), validated against #1c1c1e. */
+  --heat-1: #0b3f86;
+  --heat-2: #0f5bc0;
+  --heat-3: #2f80f0;
+  --heat-4: #74aaff;
+  --heat-5: #a9caff;
+  --chart-grid: rgb(255 255 255 / 0.1);
+
+  /* Phones: iOS black base, elevated greys above it. */
+  --background: #000000;
+  --foreground: var(--apple-label);
+  --card: #1c1c1e;
+  --card-foreground: var(--apple-label);
+  --popover: #2c2c2e;
+  --popover-foreground: var(--apple-label);
+  --elevated: #1c1c1e;
+  --primary: rgb(0 113 227); /* ACCENT */
+  --primary-foreground: #ffffff;
+  --primary-text: rgb(100 170 255); /* ACCENT as text on dark */
+  --secondary: var(--apple-fill-3);
+  --secondary-foreground: var(--apple-label);
+  --muted: var(--apple-fill-4);
+  /* Apple's 60% reads 4.3:1 on fills; 66% clears 4.5:1 everywhere. */
+  --muted-foreground: rgb(235 235 245 / 0.66);
+  --subtle-foreground: var(--apple-label-3);
+  --accent: var(--apple-fill-3);
+  --accent-foreground: var(--apple-label);
+  --fill: var(--apple-fill-3);
+  --fill-strong: var(--apple-fill);
+  /* Apple's increased-contrast red: 5:1 as text on cards (the default is 4.2:1). */
+  --destructive: rgb(255 97 101);
+  --success: var(--apple-green);
+  --warning: var(--apple-orange);
+  --info: var(--apple-blue);
+  --border: rgb(255 255 255 / 0.08);
+  --hairline: var(--apple-separator);
+  --input: rgb(255 255 255 / 0.14);
+  --ring: rgb(100 170 255 / 0.6); /* ACCENT */
+  --chart-1: rgb(100 170 255); /* ACCENT */
+  --chart-2: var(--apple-blue);
+  --chart-3: var(--apple-green);
+  --chart-4: var(--apple-orange);
+  --chart-5: var(--apple-purple);
+  --sidebar: #000000;
+  --sidebar-foreground: var(--apple-label);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgb(255 255 255 / 0.08);
+  --sidebar-accent-foreground: var(--apple-label);
+  --sidebar-border: rgb(255 255 255 / 0.08);
+  --sidebar-ring: var(--ring);
+  --shadow-card: 0 0 0 0 transparent;
+  --shadow-pop: 0 16px 40px -12px rgb(0 0 0 / 0.7);
+}
+
+/* Desktop: macOS's comfortable hierarchy, and graphite instead of black in dark mode. */
+@media (min-width: 1024px) {
+  :root {
+    --ts-large-title: 30px;
+    --lh-large-title: 36px;
+    --ts-title-1: 24px;
+    --lh-title-1: 30px;
+    --ts-title-2: 20px;
+    --lh-title-2: 25px;
+    --ts-title-3: 17px;
+    --lh-title-3: 22px;
+    --ts-body: 15px;
+    --lh-body: 20px;
+    --ts-callout: 14px;
+    --lh-callout: 19px;
+    --ts-subhead: 13px;
+    --lh-subhead: 18px;
+    --ts-footnote: 12px;
+    --lh-footnote: 16px;
+    --ts-caption-1: 11px;
+    --lh-caption-1: 14px;
+    --ts-caption-2: 11px;
+    --lh-caption-2: 13px;
+    --background: #fbfbfd;
+    --sidebar: #f2f2f5;
+  }
+  .dark {
+    --background: var(--mac-content);
+    --foreground: var(--mac-label);
+    --card: #262628;
+    --card-foreground: var(--mac-label);
+    --popover: #323234;
+    --popover-foreground: var(--mac-label);
+    --elevated: #2a2a2c;
+    --muted-foreground: rgb(255 255 255 / 0.6);
+    --subtle-foreground: var(--mac-label-3);
+    --border: var(--mac-separator);
+    --sidebar: #19191a;
+    --sidebar-foreground: var(--mac-label);
+    --sidebar-border: rgb(255 255 255 / 0.07);
+  }
+}
+
+/* Text size (Settings > Appearance), applied before first paint. */
+html[data-text-size="large"] {
+  --text-scale: 1.12;
+}
+html[data-text-size="larger"] {
+  --text-scale: 1.24;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --border: rgb(0 0 0 / 0.24);
+    --hairline: rgb(0 0 0 / 0.4);
+  }
+  .dark {
+    --border: rgb(255 255 255 / 0.24);
+    --hairline: rgb(255 255 255 / 0.4);
+    --muted-foreground: rgb(235 235 245 / 0.78);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-body text-foreground;
+    font-feature-settings: "ss01" off;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  /* Inputs stay at 16 px or more on phones, so iOS doesn't zoom in. */
+  @media (max-width: 1023px) {
+    input,
+    textarea,
+    select {
+      font-size: max(16px, 1em);
+    }
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 28%, transparent);
+  }
+}
+
+/* A hairline that starts after a row's icon (iOS inset separator). */
+@utility hairline-b {
+  box-shadow: inset 0 -0.5px 0 var(--hairline);
+}
+
+/*
+ * Room inside anything that scrolls (design-guard's scroll rule): a scroll box clips whatever its children draw
+ * outside their edges, so a selected row's ring, a focus ring or a glow gets cut at the margin. `scroll-room` gives
+ * them 4px; `scroll-room-content` marks a scroll box whose content already brings its own padding.
+ */
+@utility scroll-room {
+  padding: 0.25rem;
+}
+@utility scroll-room-content {
+  --scroll-room: content;
+}
+
+/* Dub-style surface: crisp 1 px border, a whisper of shadow in light mode, none in dark. */
+@utility surface-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+
+/* Safe areas (notch, home indicator) for anything fixed to the screen edges. */
+@utility pl-safe {
+  padding-left: env(safe-area-inset-left, 0px);
+}
+@utility pr-safe {
+  padding-right: env(safe-area-inset-right, 0px);
+}
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* iOS list separator between rows, inset to start after the row's icon tile. */
+@utility hairline-inset {
+  position: relative;
+  &:not(:first-child)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: var(--hairline-inset, 56px);
+    height: 0.5px;
+    background: var(--hairline);
+    pointer-events: none;
+  }
+}
+
+/* Printing (a report as a PDF): the page only, no app chrome, light, and nothing split across pages. */
+@media print {
+  [data-slot="sidebar"],
+  [data-slot="sidebar-gap"] {
+    display: none !important;
+  }
+  [data-slot="sidebar-inset"],
+  [data-page-scroll] {
+    margin: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    border: 0 !important;
+  }
+  .break-inside-avoid {
+    break-inside: avoid;
+  }
+  /* Paper draws a card's soft shadow as a grey square behind its rounded corners. */
+  .surface-card {
+    box-shadow: none !important;
+  }
+}
+
+/* A tap area of at least 44 × 44 px on touch screens, without changing how the control looks (HIG). */
+@utility hit-area {
+  position: relative;
+  @media (pointer: coarse) {
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100%, 44px);
+      height: max(100%, 44px);
+      transform: translate(-50%, -50%);
+    }
+  }
+}
