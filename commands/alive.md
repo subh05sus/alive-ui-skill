@@ -1,6 +1,6 @@
 ---
-description: Make a page, component or the whole app feel alive: rounds of UI choices with layout mocks, then build
-argument-hint: [page | component | area | app] [notes]
+description: "Make a page, component or the whole app feel alive: rounds of UI choices with layout mocks, then build"
+argument-hint: "[page | component | area | app] [notes]"
 ---
 Use the `alive-ui` skill on this project.
 
